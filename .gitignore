@@ -1,0 +1,99 @@
+# ---------------------------------------------------------------------------
+# Lixo do sistema operacional
+# ---------------------------------------------------------------------------
+# O Finder cria um .DS_Store em toda pasta que você abre. Não adianta apagar:
+# ele volta. Adianta ignorar.
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# O ambiente da disciplina fica em ~/.venvs/cdia-amf, fora desta pasta. Estas
+# linhas valem para quem criar um venv aqui dentro por engano — são vários
+# gigabytes que não devem entrar no repositório.
+.venv/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# Streamlit
+# ---------------------------------------------------------------------------
+# Nunca versione segredos: chave de API, senha de banco, token.
+.streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Dados
+# ---------------------------------------------------------------------------
+# As bases que os notebooks de fato abrem ENTRAM no repositório, para que
+# quem clonar consiga rodar tudo sem baixar nada. São três no Tema 1
+# (7 MB) e uma no Tema 2 (17 MB).
+#
+# O que fica de fora é o resto do pacote Olist: oito arquivos, 104 MB, que
+# nenhum notebook desta disciplina abre — inclusive o geolocation, de 59 MB,
+# que sozinho dobraria o tamanho do repositório. Quem quiser o pacote
+# completo roda o setup/baixar_dados.sh.
+fds2_series_temporais/dados/olist/*
+!fds2_series_temporais/dados/olist/olist_orders_dataset.csv
+
+# O fim de semana 3 inteiro sobe depois da última aula, dados inclusive.
+fds3_nlp_embeddings_recomendacao/dados/
+setup/log_dados*.txt
+
+# ---------------------------------------------------------------------------
+# O que NÃO é ignorado, de propósito
+# ---------------------------------------------------------------------------
+# Os arquivos que os scripts de treino geram (app/modelo.joblib,
+# app/explicacoes.joblib, app/previsao_demanda.joblib e
+# app/clientes_exemplo.csv) somam cerca de 4 MB e ficam versionados de
+# propósito: assim quem clonar o repositório abre o app e ele funciona na
+# hora, sem precisar primeiro baixar 200 MB de dados e rodar dois treinos.
+# Em um projeto de produção a regra seria a oposta — artefato gerado não se
+# versiona —, mas aqui o repositório é material didático, e "clonou, rodou"
+# vale mais do que a pureza.
+
+# ---------------------------------------------------------------------------
+# Fora do repositório público
+# ---------------------------------------------------------------------------
+# Os CLAUDE.md são instruções de contexto para o Claude Code, escritas para
+# quem PRODUZ o material, não para quem estuda por ele. O padrão sem barra
+# pega o arquivo em qualquer nível da árvore.
+CLAUDE.md
+
+# O plano de aula é o roteiro do professor: cronometragem, o que dizer em
+# voz alta, por que cada bloco existe. É bastidor, e fica fora.
+plano_de_aula*.html
+
+# O fim de semana 3 sobe depois da última aula.
+fds3_nlp_embeddings_recomendacao/
+
+# Atalhos e pastas da máquina do professor.
+INSTALAR.command
+Claude outputs/
+
+# ---------------------------------------------------------------------------
+# A oficina, que não é material de estudo
+# ---------------------------------------------------------------------------
+# Os slides vão para o repositório em PDF. O que os GERA — o motor de
+# layout, os diagramas, os gráficos, as fontes, os assets e os scripts
+# gerar_b*.py — é ferramenta de produção do professor.
+fds*/apresentacoes/gerar_*.py
+fds*/apresentacoes/template/
+
+# O enunciado do trabalho extraclasse chega à turma pelo PDF da
+# apresentação, em apresentacoes/TRABALHO_extraclasse.pdf.
+trabalho_extraclasse.md
+
+# Relatórios e logs gerados na máquina do professor: trazem caminhos
+# locais e não dizem nada a quem clona.
+setup/log_*.txt
+setup/relatorio_*.txt
+
+# A pasta .claude guarda a configuração local do Claude Code — permissões
+# que você aprovou, apontando para caminhos da sua máquina. O próprio
+# sufixo .local.json diz que é pessoal e não se compartilha.
+.claude/

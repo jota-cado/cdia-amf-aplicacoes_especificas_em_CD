@@ -1,0 +1,5 @@
+# CAMADA 3 — NLP denso (blocos B13, B14 e B16).
+# sentence-transformers puxa o torch junto: e o download mais pesado da
+# instalacao (cerca de 1 GB). Instalado por ultimo e de forma isolada.
+sentence-transformers
+kagglehub

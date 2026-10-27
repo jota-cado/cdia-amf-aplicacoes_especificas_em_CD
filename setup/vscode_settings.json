@@ -1,0 +1,55 @@
+{
+  // ===================================================================
+  //  VS Code — configuracao da disciplina
+  //  Aplicacoes Especificas em Ciencia de Dados — AMF
+  //
+  //  PARA PROJETAR EM SALA: use Cmd + "+" para aumentar TUDO de uma vez
+  //  (codigo, terminal, menus e painel do Claude). Cmd + "-" volta.
+  //  Cmd + 0 retorna ao tamanho normal. E o unico ajuste necessario.
+  // ===================================================================
+
+  // --- Legibilidade ---
+  "editor.fontSize": 15,
+  "editor.lineHeight": 1.6,
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.lineHeight": 1.3,
+  "editor.wordWrap": "on",
+  "editor.minimap.enabled": false,
+  "editor.cursorBlinking": "solid",
+  "editor.renderWhitespace": "none",
+  "editor.guides.indentation": true,
+
+  // Tema claro de alto contraste: em sala iluminada le-se muito melhor
+  // que tema escuro. Para trocar: Cmd+K depois Cmd+T.
+  "workbench.colorTheme": "Default Light Modern",
+
+  // --- Comportamento em aula ---
+  // Salva sozinho: o Streamlit recarrega a cada gravacao, entao a turma
+  // ve o app mudar sem ninguem lembrar de apertar Cmd+S.
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+
+  // Um clique abre uma aba de verdade, em vez da aba provisoria em
+  // italico que some ao abrir o proximo arquivo.
+  "workbench.editor.enablePreview": false,
+  "workbench.startupEditor": "none",
+  "explorer.compactFolders": false,
+
+  // --- Python ---
+  "python.defaultInterpreterPath": "__VENV_PY__",
+  "python.terminal.activateEnvironment": true,
+  "terminal.integrated.defaultProfile.osx": "zsh",
+
+  // --- Notebooks ---
+  "notebook.lineNumbers": "on",
+  "notebook.output.textLineLimit": 60,
+  "notebook.output.scrolling": true,
+
+  // --- Menos ruido visual durante a demonstracao ---
+  "editor.inlineSuggest.enabled": false,
+  "editor.suggestOnTriggerCharacters": true,
+  "breadcrumbs.enabled": true,
+  "workbench.tips.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "update.showReleaseNotes": false
+}

@@ -1,0 +1,25 @@
+# BEGIN disciplina CDIA AMF
+# Bloco gerado pelo setup/instalar.sh. Ao reinstalar, ele e substituido
+# inteiro — entao edite o bloco original em setup/zshrc_bloco.txt se
+# quiser mudancas permanentes.
+
+export PATH="$HOME/.local/bin:$PATH"
+export CDIA_DIR="__DISC__"
+export CDIA_VENV="__VENV__"
+
+# cdia -> entra na pasta da disciplina com o Python dela ativado
+alias cdia='cd "$CDIA_DIR" && source "$CDIA_VENV/bin/activate" && echo "Ambiente da disciplina ativo. Digite: claude"'
+
+# aula -> abre a pasta da disciplina no VS Code
+alias aula='code "$CDIA_DIR"'
+
+# venv -> cria (ou reaproveita) um ambiente Python na pasta atual.
+# Use em QUALQUER projeto novo: entre na pasta, digite venv, digite claude.
+venv() {
+  if [ -d .venv ]; then
+    source .venv/bin/activate && echo "Ambiente existente ativado: $(pwd)/.venv"
+  else
+    uv venv && source .venv/bin/activate && echo "Ambiente novo criado e ativado: $(pwd)/.venv"
+  fi
+}
+# END disciplina CDIA AMF

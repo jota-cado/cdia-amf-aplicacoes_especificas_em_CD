@@ -1,0 +1,18 @@
+# CAMADA 1 — Base indispensavel da disciplina.
+# Se esta camada falhar, a instalacao inteira deve ser investigada.
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+pyarrow
+joblib
+openpyxl
+requests
+jupyterlab
+ipykernel
+ipywidgets
+shap
+streamlit
+statsmodels
+nltk

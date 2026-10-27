@@ -1,0 +1,6 @@
+# CAMADA 2 — Series temporais (blocos B7 a B10).
+# statsforecast: busca automatica de ARIMA/SARIMA, rapida e com wheels ARM.
+# prophet: instalado separadamente pelo script, porque e o pacote com maior
+# historico de falha de instalacao. Se o prophet falhar, o statsforecast
+# cobre o bloco B9 sozinho (o plano de aula ja preve essa alternativa).
+statsforecast
