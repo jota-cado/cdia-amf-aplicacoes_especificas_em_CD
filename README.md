@@ -15,6 +15,8 @@ consultar depois.
 ```
 fds1_modelos_preditivos/     Tema 1 — modelos preditivos para decisão
 fds2_series_temporais/       Tema 2 — séries temporais e previsão
+fds3_nlp_embeddings_recomendacao/
+                             Temas 3 e 4 — NLP, embeddings e recomendação
 app/                         o app Streamlit da disciplina, com uma página por tema
 setup/                       instalação do ambiente, verificação e o guia de uso
 ```
@@ -25,8 +27,8 @@ Dentro de cada fim de semana:
 |---|---|
 | `prompts/` | os prompts usados em aula, um arquivo por prática, na ordem dos blocos |
 | `notebooks/` | os notebooks com o sufixo **BCKP** — a versão de referência de cada prática, já executada, com as saídas e a leitura de cada número |
-| `apresentacoes/` | os slides de cada bloco em PDF — e, no Tema 2, o PDF do **trabalho extraclasse** |
-| `dados/` | **vazia no repositório** — veja abaixo |
+| `apresentacoes/` | os slides de cada bloco em PDF — e, nos fins de semana 2 e 3, o PDF do **trabalho extraclasse** |
+| `dados/` | as bases que os notebooks abrem — veja abaixo |
 
 ---
 
@@ -40,12 +42,28 @@ há nada para baixar antes:
 | `bank-additional-full.csv` | `fds1_modelos_preditivos/dados/` | 5,6 MB |
 | `telco-customer-churn.csv` | `fds1_modelos_preditivos/dados/` | 948 KB |
 | `olist_orders_dataset.csv` | `fds2_series_temporais/dados/olist/` | 17 MB |
+| `b2w-reviews01.csv` | `fds3_nlp_embeddings_recomendacao/dados/` | 48 MB |
 
-**Uma exceção.** O pacote Olist completo tem nove arquivos e 121 MB, mas esta
+No fim de semana 3, a pasta `dados/` traz também os arquivos que os notebooks
+salvam e os seguintes reabrem — a amostra fixada no B11, o modelo do B12, os
+embeddings do B13, a classificação do LLM no B14 —, para que você possa rodar
+qualquer notebook sem ter rodado o anterior.
+
+A base de avaliações é a [B2W-Reviews01](https://github.com/americanas-tech/b2w-reviews01),
+publicada pela B2W Digital (hoje Americanas S.A.). Consulte a licença no
+repositório original antes de usá-la fora da disciplina.
+
+**Duas exceções.** A primeira: o **MovieLens 100k**, base dos blocos B15 e
+B16, não está no repositório. A licença do GroupLens, que mantém a base, não
+permite redistribuí-la. Baixe-a com o script abaixo; o notebook 15.1 gera, a
+partir dela, a separação entre treino e teste que os notebooks 16.1 e 16.2
+usam.
+
+A segunda: o pacote Olist completo tem nove arquivos e 121 MB, mas esta
 disciplina só abre o de pedidos. Os outros oito — entre eles o
 `olist_geolocation_dataset.csv`, de 59 MB — ficaram de fora porque dobrariam o
-tamanho do repositório sem que nenhum notebook os use. Se você quiser o pacote
-inteiro, para o seu próprio trabalho:
+tamanho do repositório sem que nenhum notebook os use. O script abaixo baixa o
+MovieLens e, se você quiser, o pacote Olist inteiro:
 
 ```
 bash setup/baixar_dados.sh
@@ -70,7 +88,7 @@ python setup/verificar.py   # confere se ficou tudo de pé
 
 O app é **um só** para a disciplina inteira, e mora em `app/`. Cada tema
 acrescenta uma página — retenção de clientes no Tema 1, planejamento de
-demanda no Tema 2 — e todas compartilham a mesma arquitetura: o treino roda em
+demanda no Tema 2, recomendação de filmes no Tema 4 — e todas compartilham a mesma arquitetura: o treino roda em
 script separado e salva em disco, o app apenas carrega.
 
 Com o ambiente ativado, **a partir da raiz do repositório**:
@@ -79,10 +97,13 @@ Com o ambiente ativado, **a partir da raiz do repositório**:
 streamlit run app/app.py
 ```
 
-Se a página de demanda reclamar que falta a previsão, gere-a:
+Os modelos já vêm treinados e salvos em `app/`: o app abre sem treinar nada.
+Se quiser treinar de novo, cada página tem o seu script:
 
 ```
-python app/treinar_demanda.py
+python app/treinar.py                # retenção (Tema 1)
+python app/treinar_demanda.py        # demanda (Tema 2)
+python app/treinar_recomendacao.py   # recomendação (Tema 4) — precisa do MovieLens
 ```
 
 ---
@@ -112,13 +133,6 @@ resposta de IA, nesta ordem:
 4. Existe **baseline**, e a diferença supera o desvio?
 5. A métrica responde à **pergunta de negócio**?
 6. O que esse resultado **faz com uma pessoa real**?
-
----
-
-## Calendário de publicação
-
-O material do **fim de semana 3** (NLP, embeddings e recomendação) entra aqui
-depois da última aula.
 
 ---
 

@@ -35,15 +35,22 @@ demanda = st.Page(
     icon=":material/inventory:",
 )
 
+recomendacao = st.Page(
+    "paginas/recomendacao.py",
+    title="Recomendação de filmes",
+    icon=":material/movie:",
+)
+
 pagina = st.navigation(
     {
         "Tema 1 · Modelos preditivos": [retencao],
         "Tema 2 · Séries temporais": [demanda],
+        "Tema 4 · Recomendação": [recomendacao],
     }
 )
 
 st.sidebar.caption(
-    "Dois clientes, dois problemas, a mesma arquitetura: "
+    "Três problemas de negócio, a mesma arquitetura: "
     "o treino roda fora do app e salva em disco; o app apenas carrega."
 )
 

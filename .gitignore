@@ -40,8 +40,13 @@ env/
 fds2_series_temporais/dados/olist/*
 !fds2_series_temporais/dados/olist/olist_orders_dataset.csv
 
-# O fim de semana 3 inteiro sobe depois da última aula, dados inclusive.
-fds3_nlp_embeddings_recomendacao/dados/
+# MovieLens 100k: a licença do GroupLens proíbe redistribuir os dados. Quem
+# clona baixa a base com o setup/baixar_dados.sh, e o notebook 15.1 gera a
+# separação treino/teste a partir dela. Pelo mesmo motivo ficam de fora os
+# arquivos que carregam as notas ou o catálogo do MovieLens.
+fds3_nlp_embeddings_recomendacao/dados/ml-100k/
+fds3_nlp_embeddings_recomendacao/dados/movielens_treino_teste.csv
+fds3_nlp_embeddings_recomendacao/dados/embeddings_filmes.npy
 setup/log_dados*.txt
 
 # ---------------------------------------------------------------------------
@@ -67,9 +72,6 @@ CLAUDE.md
 # O plano de aula é o roteiro do professor: cronometragem, o que dizer em
 # voz alta, por que cada bloco existe. É bastidor, e fica fora.
 plano_de_aula*.html
-
-# O fim de semana 3 sobe depois da última aula.
-fds3_nlp_embeddings_recomendacao/
 
 # Atalhos e pastas da máquina do professor.
 INSTALAR.command

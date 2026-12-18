@@ -21,3 +21,7 @@ CAMINHO_EXEMPLO = PASTA_APP / "clientes_exemplo.csv"
 # --- demanda (fim de semana 2, bloco 10) ------------------------------------
 DADOS_OLIST = RAIZ / "fds2_series_temporais" / "dados" / "olist" / "olist_orders_dataset.csv"
 CAMINHO_PREVISAO = PASTA_APP / "previsao_demanda.joblib"
+
+# --- recomendação (fim de semana 3, bloco 16) -------------------------------
+DADOS_MOVIELENS = RAIZ / "fds3_nlp_embeddings_recomendacao" / "dados" / "ml-100k"
+CAMINHO_RECOMENDACAO = PASTA_APP / "recomendacao.joblib"
